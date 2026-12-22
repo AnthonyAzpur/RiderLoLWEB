@@ -1,0 +1,79 @@
+---
+const levels = [
+ {level:1, commission:9, cashback:0, color:'#abbad1'},
+ {level:2, commission:8.5, cashback:.5, color:'#e9bc69'},
+ {level:3, commission:8, cashback:1, color:'#54ddad'},
+ {level:4, commission:7.5, cashback:1.5, color:'#81baf0'},
+ {level:5, commission:7, cashback:2, color:'#b6a6ff'}
+];
+---
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="RiderLOL: movilidad, negociación transparente y un sistema de honor que reconoce tu comportamiento." />
+<meta name="theme-color" content="#090f20" />
+<title>Conduce con RiderLOL — Tu ganancia, tu honor</title>
+<link rel="stylesheet" href="/style.css"/>
+<script is:inline src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="nav wrap">
+<a class="brand" href="/" aria-label="RiderLOL inicio"><span class="brand-mark" aria-hidden="true">R</span>Rider<span>LOL</span></a>
+<button class="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">☰</button>
+<nav id="navlinks"><a href="#como">Cómo funciona</a><a href="#honor">HonorLOL</a><a href="#comisiones">Comisiones</a><a href="#preguntas">Preguntas</a><a class="mobile-switch" href="/">Soy pasajero ↗</a></nav>
+<a class="button small outline switch-cta" href="/">Soy pasajero ↗</a>
+</div></header>
+<main>
+<section id="inicio" class="hero wrap">
+<div class="hero-copy"><div class="eyebrow"><span></span> CONDUCTORES · RIDERLOL</div>
+<h1>Tu viaje.<br/>Tu precio.<br/><em>Tu honor.</em></h1>
+<p>Conduce a tu manera. Negocia tus viajes, descubre tu ganancia estimada y construye tu reputación con cada recorrido.</p>
+<div class="actions"><a class="button primary" href="#como">Cómo conducir <strong>↗</strong></a><a class="button outline" href="#comisiones">Ver comisiones</a></div>
+<p class="subtle launch"><span class="pulse"></span> Plataforma en desarrollo · Perú</p>
+</div>
+<div class="hero-art" aria-label="Vista conceptual de la reputación y ganancias en RiderLOL">
+<div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orbit one"></div><div class="orbit two"></div>
+<div class="glass hero-panel">
+<div class="panel-top"><span class="mini-mark serif-r" aria-hidden="true">R</span><div><strong>RiderLOL</strong><small>Tu perfil de conductor</small></div><span class="live">● EJEMPLO</span></div>
+<div class="honor-display"><span class="rays"></span><div class="shield hero-shield" style="--rank:#54ddad"><span>III</span><i>✦</i></div><div class="rank-title">Honor 3</div><small>Reputación que evoluciona contigo</small></div>
+<div class="progress-label"><span>Progreso conceptual</span><b>120 / 200</b></div><div class="progress"><i></i></div>
+<div class="mini-stats"><div><small>Comisión de referencia</small><strong>8<span>%</span></strong></div><div><small>Ganancia por S/ 20</small><strong>S/ 18.40</strong></div></div>
+</div>
+</div>
+</section>
+<section class="metrics wrap"><div><b>5</b><span>Niveles de honor</span></div><div><b>7–9%</b><span>Comisión de referencia</span></div><div><b>0–2%</b><span>Cashback previsto</span></div><div><b>PEN</b><span>Viajes en soles</span></div></section>
+<section id="como" class="section wrap"><div class="heading"><div class="eyebrow">ASÍ FUNCIONA</div><h2>El control empieza contigo.</h2><p>Conoce los beneficios para conductores y cómo funciona la experiencia del pasajero.</p></div>
+<div class="two-col">
+<article class="glass role"><div class="role-icon">↗</div><h3>Para pasajeros</h3><p>Solicita un viaje, revisa las ofertas y acuerda un precio con el conductor antes de comenzar.</p><ul><li>Compara ofertas y reputación.</li><li>Revisa la identidad y vehículo asignados.</li><li>Califica la experiencia al terminar.</li></ul></article>
+<article class="glass role"><div class="role-icon driver">◎</div><h3>Para conductores</h3><p>Elige solicitudes y propone un importe. Conoce cuánto representa la comisión y qué ganancia neta estimada obtendrías.</p><ul><li>Negociación transparente.</li><li>Modo de precio total o ganancia real.</li><li>Comisión según tu nivel de honor.</li></ul></article>
+</div></section>
+<section id="honor" class="section wrap"><div class="heading"><div class="eyebrow">HONORLOL</div><h2>Tu reputación tiene valor.</h2><p>Pasajeros y conductores tienen perfiles de honor independientes. El buen trato, las valoraciones y el cumplimiento pueden contribuir al ascenso.</p></div>
+<div class="ranks">{levels.map(l => <article class="glass rank" style={`--rank:${l.color}`}><div class="shield"><span>{['I','II','III','IV','V'][l.level-1]}</span><i>✦</i></div><h3>Honor {l.level}</h3><p>{l.level === 5 ? 'Nivel máximo' : 'Progreso al siguiente nivel'}</p></article>)}</div>
+<p class="note">El ascenso depende de puntos y requisitos de comportamiento; no solo de completar viajes. Un nivel alto no reemplaza las medidas de seguridad.</p>
+</section>
+<section id="comisiones" class="section wrap"><div class="heading"><div class="eyebrow">ECONOMÍA TRANSPARENTE</div><h2>Más honor, menor comisión.</h2><p>La estructura económica de referencia distingue la comisión del conductor y el cashback previsto para el pasajero.</p></div>
+<div class="glass table-panel"><table><caption class="sr-only">Tasas de referencia de la fase 20.1.1</caption><thead><tr><th>Nivel</th><th>Comisión conductor</th><th>Cashback pasajero*</th></tr></thead><tbody>{levels.map(l=><tr><td><span class="rank-dot" style={`--rank:${l.color}`}></span>Honor {l.level}</td><td><strong>{l.commission}%</strong></td><td>{l.cashback}%</td></tr>)}</tbody></table>
+<div class="table-note"><b>IGV incluido en la comisión</b><span>Tasas iniciales V38, sujetas a configuración y confirmación de lanzamiento. *Cashback estimado, no acreditado ni canjeable todavía.</span></div></div>
+</section>
+<section id="simulador" class="section wrap simulator"><div class="heading"><div class="eyebrow">SIMULADOR</div><h2>Entiende tu ganancia.</h2><p>Compara los dos modos previstos para un viaje en efectivo. No es una cotización vinculante.</p></div>
+<div class="glass calc"><div class="calc-input">
+<label for="level">Nivel de honor del conductor</label><select id="level">{levels.map(l=><option value={l.commission} selected={l.level===3}>Honor {l.level} · {l.commission}%</option>)}</select>
+<fieldset><legend>Modo de cálculo</legend><div class="modes"><label><input type="radio" name="mode" value="total" checked/><span>Precio total</span></label><label><input type="radio" name="mode" value="net"/><span>Ganancia real</span></label></div></fieldset>
+<label id="amount-label" for="amount">Precio del viaje (S/)</label><div class="amount-control"><span>S/</span><input type="number" id="amount" min=".1" max="10000" step=".01" value="20" inputmode="decimal"/></div><input id="range" aria-label="Precio o ganancia" type="range" min="1" max="100" step="1" value="20"/>
+<small id="mode-hint">Introduce el precio que pagaría el pasajero.</small></div>
+<div class="calc-results" aria-live="polite"><small>GANANCIA NETA ESTIMADA</small><strong id="net">S/ 18.40</strong><div class="split"><span id="bar"></span></div><dl><div><dt>Precio del viaje</dt><dd id="gross">S/ 20.00</dd></div><div><dt>Comisión RiderLOL</dt><dd id="fee">S/ 1.60</dd></div><div><dt>Tasa aplicada</dt><dd id="rate">8%</dd></div></dl><p id="calc-note">No incluye gastos propios del conductor. Las operaciones financieras todavía están en preparación.</p></div></div>
+</section>
+<section id="preguntas" class="section wrap"><div class="heading"><div class="eyebrow">PREGUNTAS FRECUENTES</div><h2>Todo más claro.</h2></div>
+<div class="faq">
+<details><summary>¿Cómo se determina el precio de un viaje?</summary><p>El pasajero y el conductor pueden acordar el precio mediante ofertas y negociación. El precio aceptado es la referencia económica del viaje.</p></details>
+<details><summary>¿Qué es ganancia real?</summary><p>Es el modo de cálculo que parte de la ganancia que el conductor desea recibir después de la comisión. En efectivo, el precio se redondea hacia arriba a S/ 0.10 para alcanzar el importe neto solicitado.</p></details>
+<details><summary>¿El cashback ya está disponible?</summary><p>No. La fase actual contempla su cálculo estimado, pero las acreditaciones, canjes y operaciones de RiderCash todavía no están habilitados.</p></details>
+<details><summary>¿Se puede pagar con tarjeta?</summary><p>Los medios digitales y la billetera están en preparación. La fase actual contempla efectivo; esto no implica disponibilidad comercial de la aplicación.</p></details>
+<details><summary>¿El honor garantiza la seguridad?</summary><p>No. La reputación es un indicador complementario. Es importante verificar la identidad, placa y vehículo asignado, y reportar incidencias cuando corresponda.</p></details></div>
+</section>
+<section class="wrap closing glass"><div><div class="eyebrow">RIDERLOL</div><h2>Un nuevo camino para la movilidad.</h2><p>Conoce el modelo antes del lanzamiento comercial.</p></div><a href="#inicio" class="button primary">Volver al inicio ↑</a></section>
+</main>
+<footer class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span>Rider<span>LOL</span></a><span>© {new Date().getFullYear()} RiderLOL · Perú</span><a href="#preguntas">Información y preguntas</a></footer>
+</body></html>

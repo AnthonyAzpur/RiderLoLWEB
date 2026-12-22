@@ -1,0 +1,77 @@
+---
+const levels = [
+ {level:1, cashback:0, color:'#abbad1'},
+ {level:2, cashback:.5, color:'#e9bc69'},
+ {level:3, cashback:1, color:'#54ddad'},
+ {level:4, cashback:1.5, color:'#81baf0'},
+ {level:5, cashback:2, color:'#b6a6ff'}
+];
+---
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Viaja con RiderLOL: negocia tu precio, conoce la reputación del conductor y construye tu honor con cada viaje." />
+<meta name="theme-color" content="#090f20" />
+<title>RiderLOL — Viaja a tu manera</title>
+<link rel="stylesheet" href="/style.css"/>
+<script is:inline src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="nav wrap">
+<a class="brand" href="/" aria-label="RiderLOL inicio"><span class="brand-mark" aria-hidden="true">R</span>Rider<span>LOL</span></a>
+<button class="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">☰</button>
+<nav id="navlinks"><a href="#beneficios">Beneficios</a><a href="#como">Cómo viajar</a><a href="#honor">HonorLOL</a><a href="#preguntas">Preguntas</a><a class="mobile-switch" href="/conductores/">Soy conductor ↗</a></nav>
+<a class="button small outline switch-cta" href="/conductores/">Soy conductor ↗</a>
+</div></header>
+<main>
+<section id="inicio" class="hero passenger-hero wrap">
+<div class="hero-copy"><div class="eyebrow">VIAJA CON RIDERLOL</div>
+<h1>Tu destino.<br/>Tu precio.<br/><em>Tu elección.</em></h1>
+<p>Negocia el precio de tu viaje, compara ofertas y elige al conductor que mejor se adapte a ti. Una experiencia pensada para viajar con respeto y confianza.</p>
+<div class="actions"><a class="button primary" href="#como">Descubre cómo viajar <strong>↗</strong></a><a class="button outline" href="/conductores/">Quiero conducir</a></div>
+<p class="subtle launch"><span class="pulse"></span> Plataforma en desarrollo · Perú</p>
+</div>
+<div class="hero-art passenger-art" aria-label="Ejemplo visual de un viaje con precio negociable">
+<div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orbit one"></div><div class="orbit two"></div>
+<div class="glass ride-panel">
+<div class="panel-top"><span class="mini-mark serif-r" aria-hidden="true">R</span><div><strong>Tu próximo viaje</strong><small>Vista conceptual de la app</small></div><span class="live">EJEMPLO</span></div>
+<div class="route-map" aria-hidden="true"><div class="map-blocks"></div><div class="route-line"></div><span class="origin-pin"></span><span class="destination-pin">●</span><span class="map-label origin-label">Origen</span><span class="map-label destination-label">Destino</span></div>
+<div class="ride-price"><div><small>Precio que propones</small><strong>S/ 12.00</strong></div><span class="negotiable">Negociable</span></div>
+<div class="offer-heading">Ofertas ilustrativas</div>
+<div class="offer"><div class="avatar avatar-a" aria-hidden="true">A</div><div class="offer-person"><b>Conductor A</b><small><span class="rating-star">★</span> 4.9 · Honor 4</small></div><strong>S/ 12.00</strong></div>
+<div class="offer"><div class="avatar avatar-b" aria-hidden="true">B</div><div class="offer-person"><b>Conductor B</b><small><span class="rating-star">★</span> 4.8 · Honor 3</small></div><strong>S/ 13.50</strong></div>
+<p class="ride-note">Precios y perfiles de ejemplo; no son ofertas reales.</p>
+</div>
+</div>
+</section>
+<section id="beneficios" class="section wrap"><div class="heading"><div class="eyebrow">BENEFICIOS PARA TI</div><h2>Viaja con más libertad.</h2><p>Elige cómo moverte, con información para decidir antes de aceptar tu viaje.</p></div>
+<div class="benefits">
+<article class="glass role"><div class="role-icon">S/</div><h3>Precio negociable</h3><p>Propón un precio y recibe ofertas. Puedes aceptar o negociar hasta encontrar un acuerdo.</p></article>
+<article class="glass role"><div class="role-icon driver">✦</div><h3>Buen trato</h3><p>El sistema de honor reconoce la amabilidad, el respeto y la puntualidad. Consulta la reputación para elegir mejor.</p></article>
+<article class="glass role"><div class="role-icon blue">✓</div><h3>Más información</h3><p>Revisa la reputación y los datos disponibles del conductor y su vehículo para tomar una decisión informada.</p></article>
+</div></section>
+<section id="como" class="section wrap"><div class="heading"><div class="eyebrow">CÓMO VIAJAR</div><h2>De aquí a tu destino.</h2><p>Una experiencia sencilla, desde tu solicitud hasta la llegada.</p></div>
+<div class="steps">
+<article class="glass step"><span class="step-number">1</span><h3>Solicita el viaje</h3><p>Indica tu punto de recogida, destino y el precio que deseas proponer.</p></article>
+<article class="glass step"><span class="step-number">2</span><h3>Compara las ofertas</h3><p>Revisa los precios y la reputación de los conductores. Negocia o acepta la oferta que prefieras.</p></article>
+<article class="glass step"><span class="step-number">3</span><h3>Viaja y califica</h3><p>Verifica la identidad y el vehículo asignado. Al finalizar, comparte tu experiencia.</p></article>
+</div></section>
+<section id="honor" class="section wrap"><div class="heading"><div class="eyebrow">HONORLOL</div><h2>El respeto también cuenta.</h2><p>En RiderLOL, tanto pasajeros como conductores construyen su propia reputación. El buen trato, la honestidad y la puntualidad pueden contribuir al ascenso.</p></div>
+<div class="ranks">{levels.map(l=><article class="glass rank" style={`--rank:${l.color}`}><div class="shield"><span>{['I','II','III','IV','V'][l.level-1]}</span><i>✦</i></div><h3>Honor {l.level}</h3><p>{l.level===5?'Nivel máximo':'Progreso al siguiente nivel'}</p></article>)}</div>
+<p class="note">Los niveles dependen de puntos y requisitos de comportamiento. La reputación no garantiza la seguridad ni sustituye la verificación del conductor y vehículo.</p>
+</section>
+<section id="beneficios-honor" class="section wrap"><div class="reward glass"><div class="reward-copy"><div class="eyebrow">RIDERCASH</div><h2>Beneficios que crecen con tu honor.</h2><p>Conoce el esquema de cashback previsto para pasajeros según su nivel. Las tasas son de referencia y las acreditaciones y canjes aún no están habilitados.</p></div><div class="reward-rates">{levels.map(l=><div><span><i class="rank-dot" style={`--rank:${l.color}`}></i>Honor {l.level}</span><strong>{l.cashback}%</strong></div>)}</div></div></section>
+<section id="preguntas" class="section wrap"><div class="heading"><div class="eyebrow">PREGUNTAS FRECUENTES</div><h2>Antes de viajar.</h2></div>
+<div class="faq">
+<details><summary>¿Puedo negociar el precio del viaje?</summary><p>Sí, el modelo de RiderLOL contempla que propongas un precio y recibas ofertas o contraofertas. El importe acordado es el precio de referencia del viaje.</p></details>
+<details><summary>¿Cómo puedo elegir un conductor?</summary><p>Antes de aceptar una oferta, podrás revisar el precio y la información de reputación disponible, incluidos el honor, las valoraciones y los viajes completados.</p></details>
+<details><summary>¿Qué pasa si un conductor o pasajero se comporta mal?</summary><p>RiderLOL contempla valoraciones y reportes. Las observaciones relevantes pueden revisarse antes de afectar la reputación.</p></details>
+<details><summary>¿Está disponible el cashback?</summary><p>El cálculo estimado pertenece a la fase actual, pero las acreditaciones y los canjes aún no están habilitados.</p></details>
+<details><summary>¿Ya puedo descargar la aplicación y viajar?</summary><p>La plataforma se encuentra en desarrollo. La disponibilidad de la aplicación y las zonas de operación se anunciarán cuando se confirme el lanzamiento.</p></details></div>
+</section>
+<section class="wrap closing glass"><div><div class="eyebrow">¿QUIERES CONDUCIR?</div><h2>Tu esfuerzo también vale.</h2><p>Conoce las comisiones, los niveles de honor y simula tus ganancias como conductor.</p></div><a href="/conductores/" class="button primary">Soy conductor ↗</a></section>
+</main>
+<footer class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">R</span>Rider<span>LOL</span></a><span>© {new Date().getFullYear()} RiderLOL · Perú</span><a href="/conductores/">Para conductores ↗</a></footer>
+</body></html>
